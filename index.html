@@ -1312,8 +1312,6 @@ h4{font-size:.74rem;font-family:"DM Mono",monospace;font-weight:500;text-transfo
 .domain p{font-size:.86rem;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips span{color:#c4d8ed;background:rgba(88,217,255,.06);border:1px solid rgba(88,217,255,.14);border-radius:4px;padding:5px 9px;font-size:.76rem}
-.result-badge{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.result-badge span{color:var(--green);background:rgba(124,229,189,.09);border:1px solid rgba(124,229,189,.25);border-radius:4px;padding:5px 10px;font:.76rem "DM Mono",monospace}
 .recognition{display:flex;gap:20px;align-items:flex-start;margin-top:40px;padding:26px;border:1px solid rgba(88,217,255,.3);border-radius:12px;background:radial-gradient(ellipse at 0 0,rgba(88,217,255,.1),transparent 55%),var(--panel)}
 .recognition-mark{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--cyan);border:1px solid rgba(88,217,255,.4)}
 
@@ -1336,6 +1334,13 @@ h4{font-size:.74rem;font-family:"DM Mono",monospace;font-weight:500;text-transfo
 .media-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font:.74rem "DM Mono",monospace;color:#a9c4de;background:linear-gradient(rgba(88,217,255,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(88,217,255,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(135deg,#102c45,#081522)}
 .media-placeholder[hidden]{display:none}
 .media-placeholder span{border:1px dashed rgba(88,217,255,.45);border-radius:6px;padding:7px 12px;background:rgba(7,16,29,.65)}
+
+.group-note{font-size:.86rem;margin:-6px 0 18px}
+.project-card.idea{border-style:dashed}
+
+.visual-index{text-transform:uppercase}
+.dialog-credit{position:absolute;left:20px;top:20px;z-index:2;font:.73rem "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#d7f6ff}
+.dialog-credit[hidden]{display:none}
 
 /* Project dialog */
 html:has(dialog[open]){overflow:hidden}
@@ -1398,14 +1403,12 @@ html:has(dialog[open]){overflow:hidden}
 .lb-btn[hidden]{display:none}
 
 /* Skills */
-.level-legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:-18px 0 28px;font-size:.82rem;color:var(--muted)}
-.level-legend li:before,.level h4:before{display:inline-block;margin-right:8px}
+.level h4:before{display:inline-block;margin-right:8px}
 .lv-practised{--lv:var(--green)}.lv-academic{--lv:#8fb6ff}.lv-developing{--lv:#ffd28a}
-.level-legend li:before,.level h4:before{color:var(--lv)}
-.level-legend .lv-practised:before,.level.lv-practised h4:before{content:"●"}
-.level-legend .lv-academic:before,.level.lv-academic h4:before{content:"◐"}
-.level-legend .lv-developing:before,.level.lv-developing h4:before{content:"○"}
-.level-legend strong{color:var(--lv);font-weight:600;margin-right:4px}
+.level h4:before{color:var(--lv)}
+.level.lv-practised h4:before{content:"●"}
+.level.lv-academic h4:before{content:"◐"}
+.level.lv-developing h4:before{content:"○"}
 .level h4{color:var(--lv);margin:16px 0 8px}
 .level ul{list-style:none;display:grid;gap:5px;font-size:.87rem;color:var(--muted);line-height:1.5;border-left:2px solid var(--lv);padding-left:12px}
 .skill-card>p{font-size:.87rem;margin-bottom:14px}
@@ -1421,6 +1424,10 @@ html:has(dialog[open]){overflow:hidden}
 .study-list li{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.85rem;color:#c4d8ed;background:rgba(7,16,29,.5);line-height:1.45}
 
 /* Insights, career, contact */
+.insight-list{display:grid;gap:20px}
+.insight-card{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 36px}
+.insight-topics{border-left:1px solid var(--line);padding-left:28px}
+.insight-topics h4{margin-top:0}
 .insight-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .insight-head h3{margin:0}
 .insight-head .meta{margin:4px 0 0}
@@ -1448,6 +1455,8 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
+  .insight-card{grid-template-columns:1fr}
+  .insight-topics{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
   .path-strip,.edu-cols,.domain-grid,.horizon,.project-grid.featured,.project-grid.two,.blockmap .cells{grid-template-columns:1fr}
   .path-strip{gap:28px}
   .about-text{columns:1}
@@ -1641,7 +1650,6 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <h3 data-fr="DEUG Sciences Physiques">DEUG in Physical Sciences</h3>
 <p class="edu-degree" data-fr="Faculté des Sciences Aïn Chock · Université Hassan II de Casablanca, Maroc">Faculty of Sciences Aïn Chock · Hassan II University of Casablanca, Morocco</p>
 <p data-fr="Deux années universitaires qui ont construit mes fondations scientifiques.">Two university years that built my scientific foundations.</p>
-<p class="result-badge"><span data-fr="Moyenne générale : 14,62/20">Overall average: 14.62/20</span><span data-fr="Classé 2e">Ranked 2nd</span></p>
 <h4 data-fr="Principaux domaines">Main fields</h4>
 <div class="chips">
 <span data-fr="Mathématiques pour la physique">Mathematics for physics</span><span data-fr="Mécanique">Mechanics</span><span data-fr="Électricité et circuits">Electricity and circuits</span><span data-fr="Électromagnétisme">Electromagnetism</span><span data-fr="Électronique analogique et numérique">Analog and digital electronics</span><span data-fr="Optique et ondes">Optics and waves</span><span data-fr="Physique moderne et mécanique quantique">Modern physics and quantum mechanics</span><span data-fr="Méthodes expérimentales">Experimental methods</span>
@@ -1692,13 +1700,14 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <div class="section-heading reveal">
 <span class="eyebrow" data-fr="Projets">Projects</span>
 <h2><span data-fr="Apprendre en">Learning through</span> <span class="accent" data-fr="réalisant.">building.</span></h2>
-<p data-fr="Des travaux en cours à Toulouse INP–ENSEEIHT et des projets terminés. Ouvrez une fiche pour découvrir le problème traité, la démarche et les preuves disponibles.">Work in progress at Toulouse INP–ENSEEIHT and completed projects. Open a project to see the problem, the approach and the available evidence.</p>
+<p data-fr="Des travaux en cours à Toulouse INP–ENSEEIHT, des projets terminés et, à part, des idées que je souhaite explorer. Ouvrez une fiche pour découvrir le problème traité et la démarche.">Work in progress at Toulouse INP–ENSEEIHT, completed projects and, separately, ideas I would like to explore. Open a card to see the problem and the approach.</p>
 </div>
 <div class="project-intro reveal">
 <div class="project-filters" role="group" aria-label="Filter projects" data-fr-aria-label="Filtrer les projets">
 <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all" data-fr="Tous les projets">All projects</button>
 <button type="button" class="filter-btn" aria-pressed="false" data-filter="progress" data-fr="En cours">In progress</button>
 <button type="button" class="filter-btn" aria-pressed="false" data-filter="completed" data-fr="Terminés">Completed</button>
+<button type="button" class="filter-btn" aria-pressed="false" data-filter="future" data-fr="Idées futures">Future ideas</button>
 </div>
 <span class="project-count" id="projectCount" aria-live="polite"></span>
 </div>
@@ -1711,6 +1720,11 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <h3 class="group-title" data-fr="Terminés">Completed</h3>
 <div class="project-grid two" id="grid-completed"></div>
 </div>
+<div class="project-group reveal" data-group="future">
+<h3 class="group-title" data-fr="Idées futures · pas encore réalisées">Future ideas · not built yet</h3>
+<p class="group-note" data-fr="Des projets que j’aimerais explorer. Leur conception et leurs composants pourront évoluer selon mes apprentissages et leur faisabilité.">Projects I would like to explore. Their design and components may change as I learn and test what is feasible.</p>
+<div class="project-grid" id="grid-future"></div>
+</div>
 </div>
 </section>
 
@@ -1719,64 +1733,138 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <div class="section-heading reveal">
 <span class="eyebrow" data-fr="Boîte à outils technique">Technical toolkit</span>
 <h2><span data-fr="Compétences et">Skills &amp;</span> <span class="accent" data-fr="outils.">tools.</span></h2>
-<p data-fr="Trois niveaux, pour distinguer ce que j’ai mis en pratique, ce que j’ai étudié et ce que je développe.">Three levels, to separate what I have put into practice, what I have studied and what I am developing.</p>
+<p data-fr="Les compétences et les outils acquis au fil de mon parcours académique et de mes projets.">Skills and tools acquired through my academic journey and projects.</p>
 </div>
-<ul class="level-legend reveal">
-<li class="lv-practised"><strong data-fr="Pratiqué">Practised</strong> <span data-fr="mobilisé dans un projet">used in a project</span></li>
-<li class="lv-academic"><strong data-fr="Bases académiques">Academic foundations</strong> <span data-fr="étudié en formation">studied in coursework</span></li>
-<li class="lv-developing"><strong data-fr="En développement">Currently developing</strong> <span data-fr="en cours d’apprentissage">being learned now</span></li>
-</ul>
 <div class="grid-3">
 <article class="card skill-card reveal">
 <div class="card-icon" aria-hidden="true">ϟ</div>
 <h3 data-fr="Génie électrique et réseaux">Electrical engineering &amp; power systems</h3>
 <div class="level lv-academic"><h4 data-fr="Bases académiques">Academic foundations</h4><ul><li data-fr="Analyse des circuits électriques">Electrical circuit analysis</li><li data-fr="Fondamentaux des réseaux électriques">Power network fundamentals</li><li data-fr="Appareillage électrique">Electrical switchgear</li><li data-fr="Distribution de l’énergie">Power distribution</li><li data-fr="Machines électriques et transformateurs">Electrical machines and transformers</li><li data-fr="Énergies renouvelables électriques">Renewable electric energy</li></ul></div>
 </article>
+
+
 <article class="card skill-card reveal">
 <div class="card-icon" aria-hidden="true">⌁</div>
 <h3 data-fr="Électronique et systèmes embarqués">Electronics &amp; embedded systems</h3>
-<div class="level lv-practised"><h4 data-fr="Pratiqué">Practised</h4><ul><li>Arduino</li><li data-fr="Capteurs et acquisition">Sensors and data acquisition</li></ul></div>
-<div class="level lv-academic"><h4 data-fr="Bases académiques">Academic foundations</h4><ul><li data-fr="Électronique analogique et numérique">Analog and digital electronics</li><li data-fr="Microcontrôleurs">Microcontrollers</li><li data-fr="Instrumentation">Instrumentation</li></ul></div>
-<div class="level lv-developing"><h4 data-fr="En développement">Currently developing</h4><ul><li data-fr="Systèmes embarqués">Embedded systems</li></ul></div>
+<div class="level lv-practised">
+<h4 data-fr="Pratiqué">Practised</h4>
+<ul>
+<li>Arduino</li>
+<li data-fr="Capteurs et acquisition">Sensors and data acquisition</li>
+</ul>
+</div>
+<div class="level lv-academic">
+<h4 data-fr="Bases académiques">Academic foundations</h4>
+<ul>
+<li data-fr="Électronique analogique et numérique">Analog and digital electronics</li>
+<li data-fr="Microcontrôleurs">Microcontrollers</li>
+<li data-fr="Instrumentation">Instrumentation</li>
+<li data-fr="Systèmes embarqués">Embedded systems</li>
+</ul>
+</div>
 </article>
+
 <article class="card skill-card reveal">
 <div class="card-icon" aria-hidden="true">∿</div>
 <h3 data-fr="Systèmes numériques et automatique">Digital systems &amp; automatic control</h3>
-<div class="level lv-academic"><h4 data-fr="Bases académiques">Academic foundations</h4><ul><li data-fr="Automatismes et Grafcet">Automation and Grafcet</li><li data-fr="Automates programmables">Programmable logic controllers</li><li data-fr="Régulation et automatique">Regulation and control</li></ul></div>
-<div class="level lv-developing"><h4 data-fr="En développement">Currently developing</h4><ul><li data-fr="Logique combinatoire et séquentielle">Combinational and sequential logic</li><li data-fr="Systèmes numériques et leur intégration">Digital systems and their integration</li></ul></div>
+<div class="level lv-academic">
+<h4 data-fr="Bases académiques">Academic foundations</h4>
+<ul>
+<li data-fr="Automatismes et Grafcet">Automation and Grafcet</li>
+<li data-fr="Automates programmables">Programmable logic controllers</li>
+<li data-fr="Régulation et automatique">Regulation and control</li>
+<li data-fr="Logique combinatoire et séquentielle">Combinational and sequential logic</li>
+<li data-fr="Systèmes numériques et leur intégration">Digital systems and their integration</li>
+</ul>
+</div>
 </article>
+
 <article class="card skill-card reveal">
 <div class="card-icon" aria-hidden="true">⌘</div>
 <h3 data-fr="Programmation et informatique industrielle">Programming &amp; industrial computing</h3>
-<div class="level lv-practised"><h4 data-fr="Pratiqué">Practised</h4><ul><li>C</li><li data-fr="Programmation de microcontrôleurs (Arduino)">Microcontroller programming (Arduino)</li></ul></div>
-<div class="level lv-academic"><h4 data-fr="Bases académiques">Academic foundations</h4><ul><li>Python</li><li data-fr="Assembleur PIC">PIC assembly</li><li>Ladder</li><li>STEP 7</li><li>Automgen</li></ul></div>
+<div class="level lv-practised">
+<h4 data-fr="Pratiqué">Practised</h4>
+<ul>
+<li>C</li>
+<li data-fr="Programmation de microcontrôleurs (Arduino)">Microcontroller programming (Arduino)</li>
+</ul>
+</div>
+<div class="level lv-academic">
+<h4 data-fr="Bases académiques">Academic foundations</h4>
+<ul>
+<li>Python</li>
+<li data-fr="Assembleur PIC">PIC assembly</li>
+<li>Ladder</li>
+<li>STEP 7</li>
+<li>Automgen</li>
+</ul>
+</div>
 </article>
+
 <article class="card skill-card reveal">
 <div class="card-icon" aria-hidden="true">▦</div>
 <h3 data-fr="Simulation et outils d’ingénierie">Simulation &amp; engineering tools</h3>
-<div class="level lv-practised"><h4 data-fr="Pratiqué">Practised</h4><ul><li>Arduino IDE</li><li>Tinkercad</li></ul></div>
-<div class="level lv-academic"><h4 data-fr="Bases académiques">Academic foundations</h4><ul><li>MATLAB / Simulink</li><li>Proteus</li><li>Fritzing</li><li>Cisco Packet Tracer</li></ul></div>
+<div class="level lv-practised">
+<h4 data-fr="Pratiqué">Practised</h4>
+<ul>
+<li>Arduino IDE</li>
+<li>Tinkercad</li>
+</ul>
+</div>
+<div class="level lv-academic">
+<h4 data-fr="Bases académiques">Academic foundations</h4>
+<ul>
+<li>MATLAB / Simulink</li>
+<li>Proteus</li>
+<li>Fritzing</li>
+<li>Cisco Packet Tracer</li>
+</ul>
+</div>
 </article>
+
 <article class="card skill-card reveal">
 <div class="card-icon" aria-hidden="true">◈</div>
 <h3 data-fr="Compétences transversales">Transversal skills</h3>
-<p data-fr="Des qualités et des méthodes développées progressivement.">Qualities and methods I am building over time.</p>
+<p data-fr="Des qualités et des méthodes développées au fil de mon parcours.">Qualities and methods developed throughout my journey.</p>
 <div class="chips">
-<span data-fr="Esprit d’analyse">Analytical thinking</span><span data-fr="Résolution structurée de problèmes">Structured problem-solving</span><span data-fr="Apprentissage par l’expérimentation">Learning through experimentation</span><span data-fr="Curiosité technique">Technical curiosity</span><span data-fr="Travail d’équipe">Teamwork</span><span data-fr="Adaptabilité">Adaptability</span><span data-fr="Autonomie">Autonomy</span><span data-fr="Apprentissage continu">Continuous learning</span><span data-fr="Communication technique">Technical communication</span>
+<span data-fr="Esprit d’analyse">Analytical thinking</span>
+<span data-fr="Résolution structurée de problèmes">Structured problem-solving</span>
+<span data-fr="Apprentissage par l’expérimentation">Learning through experimentation</span>
+<span data-fr="Curiosité technique">Technical curiosity</span>
+<span data-fr="Travail d’équipe">Teamwork</span>
+<span data-fr="Adaptabilité">Adaptability</span>
+<span data-fr="Autonomie">Autonomy</span>
+<span data-fr="Apprentissage continu">Continuous learning</span>
+<span data-fr="Communication technique">Technical communication</span>
 </div>
 </article>
 </div>
+</div>
+
 <div class="card languages reveal">
 <h3 data-fr="Langues">Languages</h3>
 <dl>
-<div><dt data-fr="Arabe">Arabic</dt><dd data-fr="Langue maternelle">Native</dd></div>
-<div><dt data-fr="Français">French</dt><dd data-fr="C1 certifié · TCF TP, décembre 2025 · score 534">C1 certified · TCF TP, December 2025 · score 534</dd></div>
-<div><dt data-fr="Anglais">English</dt><dd data-fr="Intermédiaire">Intermediate</dd></div>
-<div><dt data-fr="Allemand">German</dt><dd data-fr="Notions de base, en cours d’apprentissage">Basic knowledge, currently developing</dd></div>
+<div>
+<dt data-fr="Arabe">Arabic</dt>
+<dd data-fr="Langue maternelle">Native</dd>
+</div>
+<div>
+<dt data-fr="Français">French</dt>
+<dd data-fr="C1 certifié · TCF TP, décembre 2025 · score 534">C1 certified · TCF TP, December 2025 · score 534</dd>
+</div>
+<div>
+<dt data-fr="Anglais">English</dt>
+<dd data-fr="Intermédiaire">Intermediate</dd>
+</div>
+<div>
+<dt data-fr="Allemand">German</dt>
+<dd data-fr="Notions de base">Basic knowledge</dd>
+</div>
 </dl>
 </div>
 </div>
 </section>
+
 
 <section class="section section-tight" id="currently-studying">
 <div class="container">
@@ -1819,29 +1907,44 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <div class="section-heading reveal">
 <span class="eyebrow" data-fr="Rencontres">Professional insights</span>
 <h2><span data-fr="Regards professionnels et">Professional Insights &amp;</span> <span class="accent" data-fr="échanges avec l’industrie.">Industry Conversations</span></h2>
-<p data-fr="Apprendre auprès de professionnels de l’ingénierie et découvrir comment l’expertise technique s’applique dans différents secteurs.">Learning from engineering professionals and discovering how technical expertise is applied across different industries.</p>
+<p data-fr="Des échanges avec trois alumni de l’ENSEEIHT (N7), pour découvrir comment l’expertise technique s’applique dans différents secteurs.">Conversations with three ENSEEIHT (N7) alumni, to discover how technical expertise is applied across different industries.</p>
 </div>
-<div class="grid-3">
+<div class="insight-list">
 <article class="card insight-card reveal">
+<div>
 <div class="insight-head"><span class="avatar" aria-hidden="true">G</span><div><h3>Guillaume</h3><p class="meta">Thales Alenia Space · Toulouse</p></div></div>
-<p class="insight-domain" data-fr="Électronique spatiale · ancien étudiant de la filière 3EA">Space electronics · 3EA alumnus</p>
-<p data-fr="Un échange autour des équipements électroniques des satellites, des technologies embarquées et des défis d’ingénierie des systèmes spatiaux sécurisés.">An exchange about satellite electronic equipment, embedded technologies and the engineering challenges involved in secure space systems.</p>
+<p class="insight-domain" data-fr="Électronique spatiale · alumni de l’ENSEEIHT (N7), filière 3EA">Space electronics · ENSEEIHT (N7) alumnus, 3EA</p>
+<p data-fr="Guillaume est passé par la filière 3EA et travaille aujourd’hui dans l’environnement de Thales Alenia Space à Toulouse. Notre échange a porté sur les équipements électroniques cryptographiques destinés aux systèmes satellitaires et sur les défis d’ingénierie liés à la sécurisation des systèmes spatiaux.">Guillaume studied in the 3EA track and now works in the Thales Alenia Space environment in Toulouse. Our conversation focused on the cryptographic electronic equipment designed for satellite systems, and on the engineering challenges of making space systems secure.</p>
+<p data-fr="Il m’a donné un premier aperçu concret de l’industrie spatiale : la manière dont l’électronique et les technologies embarquées se rejoignent dans les équipements satellitaires, et le rôle des ingénieurs dans des systèmes techniques très spécialisés.">It gave me a first view of the space industry from the inside: how electronics and embedded technologies come together in satellite equipment, and what role engineers play in highly specialised technical systems.</p>
+</div>
+<div class="insight-topics">
 <h4 data-fr="Sujets clés">Key topics</h4>
-<ul class="skill-list compact"><li data-fr="L’environnement industriel spatial">The space industry environment</li><li data-fr="Équipements électroniques cryptographiques pour satellites">Cryptographic electronic equipment for satellites</li><li data-fr="Lien entre électronique, embarqué et équipements satellitaires">Links between electronics, embedded systems and satellite equipment</li><li data-fr="Le rôle des ingénieurs dans des systèmes spécialisés">The role of engineers in specialised technical systems</li></ul>
+<ul class="skill-list compact"><li data-fr="L’environnement industriel spatial">The space industry environment</li><li data-fr="Équipements électroniques cryptographiques pour satellites">Cryptographic electronic equipment for satellites</li><li data-fr="Électronique, systèmes embarqués et équipements satellitaires">Electronics, embedded systems and satellite equipment</li><li data-fr="Le rôle des ingénieurs dans des systèmes spécialisés">The role of engineers in specialised systems</li></ul>
+</div>
 </article>
 <article class="card insight-card reveal">
+<div>
 <div class="insight-head"><span class="avatar" aria-hidden="true">P</span><div><h3>Pascal</h3><p class="meta">Airbus</p></div></div>
-<p class="insight-domain" data-fr="Commandes de vol · ancien d’Airbus, aujourd’hui retraité">Flight controls · formerly at Airbus, now retired</p>
-<p data-fr="Un échange sur les commandes de vol des avions, la sécurité embarquée et les processus d’ingénierie nécessaires pour développer et certifier des technologies critiques.">An exchange about aircraft flight-control systems, embedded security and the engineering processes required to develop and certify safety-critical technologies.</p>
+<p class="insight-domain" data-fr="Commandes de vol · alumni de l’ENSEEIHT (N7), retraité d’Airbus">Flight controls · ENSEEIHT (N7) alumnus, retired from Airbus</p>
+<p data-fr="Avec Pascal, nous avons abordé les commandes de vol des avions à partir de son expérience liée à l’A320 et au Fly-by-Wire, où les actions du pilote sont transmises électriquement et traitées par des calculateurs avant d’agir sur les gouvernes.">With Pascal, I discussed aircraft flight-control systems, drawing on his experience with the A320 and Fly-by-Wire, in which the pilot’s inputs are transmitted electronically and processed by computers before moving the control surfaces.</p>
+<p data-fr="L’échange a aussi porté sur la sécurité embarquée, la certification et les systèmes critiques. Il a mis en lumière le niveau d’exigence de l’aéronautique : une fonction doit être conçue, mais aussi démontrée fiable et sûre, dans un cadre industriel strict.">The conversation also covered embedded security, certification and safety-critical systems. It highlighted how much aviation demands of engineers: a function has to be designed, but also shown to be reliable and safe, within strict industrial constraints.</p>
+</div>
+<div class="insight-topics">
 <h4 data-fr="Sujets clés">Key topics</h4>
 <ul class="skill-list compact"><li data-fr="Commandes de vol de l’A320 et Fly-by-Wire">A320 flight controls and Fly-by-Wire</li><li data-fr="Systèmes embarqués critiques">Safety-critical embedded systems</li><li data-fr="Fiabilité, sûreté et certification">Reliability, safety and certification</li><li data-fr="Contraintes de l’industrie aéronautique">Constraints of the aviation industry</li></ul>
+</div>
 </article>
 <article class="card insight-card reveal">
+<div>
 <div class="insight-head"><span class="avatar" aria-hidden="true">MT</span><div><h3>Mathilde Thenaisie</h3><p class="meta">Astek · Rennes</p></div></div>
-<p class="insight-domain" data-fr="FPGA et conception matérielle">FPGA and hardware design</p>
-<p data-fr="Un échange centré sur les technologies FPGA, la conception matérielle numérique et leurs applications dans les projets d’ingénierie.">An exchange focused on FPGA technologies, digital hardware design and their applications in engineering projects.</p>
+<p class="insight-domain" data-fr="FPGA et conception matérielle · alumni de l’ENSEEIHT (N7)">FPGA and hardware design · ENSEEIHT (N7) alumna</p>
+<p data-fr="Mon échange avec Mathilde, qui travaille chez Astek à Rennes, a porté sur les FPGA, des circuits dont la logique interne se configure pour réaliser une conception numérique, et sur leur utilisation dans les systèmes électroniques.">My conversation with Mathilde, who works at Astek in Rennes, centred on FPGA technologies, circuits whose internal logic can be configured to implement a digital design, and on how they are used in electronic systems.</p>
+<p data-fr="Nous avons fait le lien entre logique numérique, conception matérielle et applications industrielles, un sujet qui fait directement écho aux enseignements de systèmes numériques et de FPGA que je suis actuellement à l’ENSEEIHT.">We connected digital logic with hardware design and its industrial applications, a subject that directly echoes the digital systems and FPGA courses I am currently taking at ENSEEIHT.</p>
+</div>
+<div class="insight-topics">
 <h4 data-fr="Sujets clés">Key topics</h4>
-<ul class="skill-list compact"><li data-fr="Logique numérique">Digital logic</li><li>FPGA</li><li data-fr="Conception matérielle">Hardware design</li><li data-fr="Applications industrielles">Industrial applications</li></ul>
+<ul class="skill-list compact"><li data-fr="Logique numérique">Digital logic</li><li data-fr="Les FPGA dans les systèmes électroniques">FPGA in electronic systems</li><li data-fr="Conception matérielle">Hardware design</li><li data-fr="Applications industrielles">Industrial applications</li></ul>
+</div>
 </article>
 </div>
 </div>
@@ -1908,6 +2011,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <div class="dialog-hero">
 <img id="dialogImage" alt="" hidden/>
 <div class="media-placeholder" id="dialogPlaceholder"><span data-fr="Image du projet à ajouter">Project image to be added</span></div>
+<span class="dialog-credit" id="dialogCredit" hidden>Illustration</span>
 <div class="dialog-heading">
 <span class="project-status" id="dialogStatus"></span>
 <h2 id="dialogTitle"></h2>
@@ -2239,8 +2343,322 @@ const PROJECTS = [
     proof('assets/projects/access/proteus.png',t('Proteus simulation','Simulation Proteus')),
     proof('assets/projects/access/code.png',t('Assembly code excerpt','Extrait du code assembleur'))
   ]
+},
+/* ---------- Idées futures (non réalisées) ---------- */
+{
+  id:'visionspin', state:'future', symbol:'✳',
+  title:t("VisionSpin","VisionSpin"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("A rotating LED display that creates floating text and simple animations using precise timing and position synchronisation.","Écran à LED rotatif affichant du texte et des animations simples grâce à une synchronisation précise de la rotation et de l’affichage."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("C/C++","C/C++"),
+    t("Timers","Timers"),
+    t("Motor control","Commande moteur")
+  ],
+  overview:[
+    t("I would like to build a rotating LED display that can show text and simple animations by synchronising light patterns with the rotation.","Je souhaite construire un écran LED rotatif affichant du texte et des animations simples en synchronisant les motifs lumineux avec la rotation."),
+    t("I like the idea of making something visually striking while having real engineering problems to solve behind it: timing, speed measurement, synchronisation and motor control.","Cette idée associe un résultat visuel intéressant à de vrais défis d’ingénierie : temporisation, mesure de vitesse, synchronisation et commande du moteur.")
+  ],
+  approach:[
+    t("Build a small LED assembly and make the microcontroller display a fixed pattern.","Construire un petit ensemble de LED et afficher un motif fixe."),
+    t("Add a position sensor and synchronise the pattern with each rotation.","Ajouter un capteur de position et synchroniser l’affichage à chaque rotation."),
+    t("Measure rotational speed and adjust timing as the speed changes.","Mesurer la vitesse et ajuster la temporisation."),
+    t("Test the image stability and add user-selectable text or simple animations.","Tester la stabilité de l’image puis ajouter du texte ou des animations.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("C/C++","C/C++"),
+    t("Arduino or STM32","Arduino ou STM32"),
+    t("Timers and interrupts","Timers et interruptions"),
+    t("Hall-effect sensor","Capteur à effet Hall"),
+    t("LED driving","Commande des LED"),
+    t("Motor control","Commande moteur")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("How precise timing and sensor feedback affect a physical display, and how to measure and improve its stability. I would aim for a guarded, balanced rotor and a modest first version before adding complexity.","Comprendre l’effet de la précision temporelle et du retour capteur sur l’affichage, puis mesurer et améliorer sa stabilité.")
+  ],
+  evidence:[],
+  note:t("Components, cost and mechanical design will be confirmed after checking feasibility.","Les composants, le coût et la conception mécanique seront définis après une étude de faisabilité.")
+},
+{
+  id:'biogrip', state:'future', symbol:'✋',
+  title:t("BioGrip","BioGrip"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("A simple robotic hand controlled by muscle activity measured with a surface EMG sensor.","Main robotisée simple commandée par l’activité musculaire mesurée à l’aide d’un capteur EMG de surface."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("EMG","EMG"),
+    t("Signal processing","Traitement du signal"),
+    t("Servos","Servomoteurs")
+  ],
+  overview:[
+    t("I would like to make a simple robotic hand whose fingers respond to muscle activity measured with a surface EMG sensor on the forearm.","Je souhaite concevoir une main robotisée simple dont les doigts répondent à l’activité musculaire mesurée par un capteur EMG de surface placé sur l’avant-bras."),
+    t("This project brings together electronics, signals and robotics. I am especially interested in the step between measuring a noisy biological signal and turning it into a controlled movement.","Ce projet relie électronique, traitement du signal et robotique. Je m’intéresse particulièrement au passage d’un signal biologique bruité à un mouvement contrôlé.")
+  ],
+  approach:[
+    t("Build a basic articulated hand with a few servo-driven fingers.","Construire une main articulée simple avec quelques doigts commandés par servomoteurs."),
+    t("Acquire EMG data using a module designed for surface measurements.","Acquérir le signal EMG avec un module conçu pour la mesure de surface."),
+    t("Filter the signal and calibrate it for rest and different contraction levels.","Filtrer le signal et calibrer le repos et plusieurs niveaux de contraction."),
+    t("Map the measured activity to gradual hand movement, then test response and repeatability.","Associer l’activité mesurée au mouvement, puis tester la réponse et la répétabilité.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("Surface EMG module","Module EMG de surface"),
+    t("Analog signal conditioning","Conditionnement analogique"),
+    t("Filtering and envelope detection","Filtrage et détection d’enveloppe"),
+    t("ADC","CAN / ADC"),
+    t("C/C++","C/C++"),
+    t("Servomotors","Servomoteurs")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("How to handle noisy sensor signals, calibrate a measurement and turn it into a useful command. I would keep the prototype low-voltage and experimental, not a medical device.","Traiter des signaux capteurs bruités, calibrer une mesure et la transformer en commande. Le prototype resterait expérimental et ne serait pas un dispositif médical.")
+  ],
+  evidence:[],
+  note:t("Use an EMG module designed for safe surface measurement; no direct connection to mains-powered equipment.","Utiliser un module EMG conçu pour une mesure de surface sûre.")
+},
+{
+  id:'orbitlisten', state:'future', symbol:'⌁',
+  title:t("OrbitListen","OrbitListen"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("A small SDR reception setup for exploring real radio signals, viewing their spectrum and learning about satellite communications.","Petit dispositif de réception radio logicielle (SDR) pour explorer des signaux réels, observer leur spectre et découvrir les communications satellitaires."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("SDR","SDR"),
+    t("GNU Radio","GNU Radio"),
+    t("DSP","DSP")
+  ],
+  overview:[
+    t("I would like to set up a small Software-Defined Radio receiver to observe real radio signals, explore their spectrum and, if feasible, receive suitable satellite signals.","Je souhaite mettre en place un petit récepteur radio logicielle (SDR) pour observer des signaux radio réels, explorer leur spectre et, si possible, recevoir certains signaux satellitaires accessibles."),
+    t("Space and satellite communications interest me, and this project offers a way to connect that interest with practical radio measurements and digital signal processing.","Les communications spatiales et satellitaires m’intéressent. Ce projet permettrait de relier cet intérêt à des mesures radio pratiques et au traitement numérique du signal.")
+  ],
+  approach:[
+    t("Choose an affordable SDR and an antenna suited to a legal, accessible frequency band.","Choisir un SDR abordable et une antenne adaptée à une bande de fréquence accessible légalement."),
+    t("Install receiver software and learn to adjust frequency, gain and bandwidth.","Installer le logiciel de réception et régler fréquence, gain et bande passante."),
+    t("Record signals and inspect spectra and spectrograms.","Enregistrer les signaux et examiner spectres et spectrogrammes."),
+    t("Explore filtering or demodulation, then attempt a suitable satellite reception if practical.","Explorer le filtrage ou la démodulation, puis tenter une réception satellitaire adaptée si possible.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("RTL-SDR or similar receiver","Récepteur RTL-SDR ou similaire"),
+    t("Antenna basics","Bases d’antenne"),
+    t("Radio-frequency fundamentals","Fondamentaux RF"),
+    t("GNU Radio","GNU Radio"),
+    t("Python / NumPy / SciPy","Python / NumPy / SciPy"),
+    t("FFT and spectrograms","FFT et spectrogrammes")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("How real-world signals differ from ideal examples, how reception settings affect data, and how digital processing helps reveal signal characteristics.","Comprendre les signaux réels, l’influence des réglages de réception et l’apport du traitement numérique pour caractériser un signal.")
+  ],
+  evidence:[],
+  note:t("Only receive and decode signals that are lawful and appropriate to access; a satellite link is an extension, not a guaranteed first milestone.","Se limiter aux signaux qu’il est légal et approprié de recevoir et décoder.")
+},
+{
+  id:'chargesense', state:'future', symbol:'ϟ',
+  title:t("ChargeSense","ChargeSense"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("An experimental system that recognises operating states of a low-voltage device from its electrical measurements.","Système expérimental visant à reconnaître les états de fonctionnement d’un appareil basse tension à partir de ses mesures électriques."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("Current sensing","Mesure de courant"),
+    t("ADC","CAN"),
+    t("Classification","Classification")
+  ],
+  overview:[
+    t("I would like to identify the operating state of a low-voltage device by analysing its electrical signature, for example its current draw during different modes.","Je souhaite identifier l’état de fonctionnement d’un appareil basse tension en analysant sa signature électrique, par exemple son courant selon différents modes."),
+    t("It is a practical instrumentation problem: instead of looking at a single reading, I want to see whether patterns in measurements can reveal what a device is doing.","C’est un problème pratique d’instrumentation : je veux voir si des motifs dans les mesures peuvent révéler l’état d’un appareil.")
+  ],
+  approach:[
+    t("Start with a low-voltage load such as a small DC motor.","Commencer avec une charge basse tension, comme un petit moteur à courant continu."),
+    t("Collect current measurements during several known operating states.","Collecter des mesures de courant pour plusieurs états connus."),
+    t("Calculate simple features such as average, variation and transient peaks.","Calculer des caractéristiques simples : moyenne, variation et pics transitoires."),
+    t("Develop a basic classifier and test how often it identifies each state correctly.","Créer un classificateur simple et mesurer sa précision sur des données de test.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("Current and voltage sensing","Mesure de courant et tension"),
+    t("Analog signal conditioning","Conditionnement analogique"),
+    t("ADC and sampling","CAN et échantillonnage"),
+    t("Feature extraction","Extraction de caractéristiques"),
+    t("C/C++","C/C++"),
+    t("Python or MATLAB","Python ou MATLAB")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("How to collect reliable measurements, select useful signal features and evaluate a simple classifier using real test data.","Collecter des mesures fiables, sélectionner des caractéristiques utiles et évaluer un classificateur avec des données réelles.")
+  ],
+  evidence:[],
+  note:t("Start with low-voltage equipment. Any later mains-powered measurement would require suitable certified, isolated equipment.","Commencer en basse tension ; toute mesure secteur ultérieure nécessite un équipement adapté, certifié et isolé.")
+},
+{
+  id:'pipeear', state:'future', symbol:'≋',
+  title:t("PipeEar","PipeEar"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("A small test bench to investigate whether pipe vibrations can help distinguish normal flow from a controlled leak.","Petit banc d’essai pour étudier si les vibrations d’une canalisation permettent de distinguer un écoulement normal d’une fuite contrôlée."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("Vibration sensors","Capteurs de vibration"),
+    t("FFT","FFT"),
+    t("Acoustics","Acoustique")
+  ],
+  overview:[
+    t("I would like to test whether vibrations recorded on a small pipe can help distinguish normal water flow from a controlled leak in a simple laboratory setup.","Je souhaite tester si les vibrations mesurées sur une petite canalisation peuvent distinguer un écoulement normal d’une fuite contrôlée dans un montage de laboratoire."),
+    t("I find it interesting to use a sensor to investigate something that cannot be judged reliably by sight alone. It also offers a hands-on way to explore acoustics and signal analysis.","Je trouve intéressant d’utiliser un capteur pour étudier un phénomène difficile à évaluer uniquement à l’œil. C’est aussi une occasion d’explorer l’acoustique et l’analyse du signal.")
+  ],
+  approach:[
+    t("Build a small, controlled pipe test setup and attach a vibration or contact sensor.","Construire un montage de canalisation contrôlé et fixer un capteur de vibration ou de contact."),
+    t("Record baseline signals for normal flow and several repeatable test conditions.","Enregistrer des signaux de référence et plusieurs conditions répétables."),
+    t("Compare the signals in time and frequency domains.","Comparer les signaux dans les domaines temporel et fréquentiel."),
+    t("Try a simple detection rule and check for false alarms across repeated tests.","Tester une règle de détection simple et mesurer les fausses alertes.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("Piezo sensor or accelerometer","Capteur piézoélectrique ou accéléromètre"),
+    t("Analog amplification","Amplification analogique"),
+    t("Sampling","Échantillonnage"),
+    t("FFT and filtering","FFT et filtrage"),
+    t("Python / MATLAB","Python / MATLAB"),
+    t("Experimental testing","Tests expérimentaux")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("How sensor placement, flow conditions and background noise affect measurements, and why repeatable tests are essential before claiming a detector works.","Comprendre l’effet du placement du capteur, du débit et du bruit sur les mesures, et l’importance de tests répétables.")
+  ],
+  evidence:[],
+  note:t("The first goal is a controlled proof of concept, not a claim that it can detect every real-world leak.","L’objectif initial est une preuve de concept contrôlée, pas une détection universelle des fuites.")
+},
+{
+  id:'wattwise', state:'future', symbol:'↗',
+  title:t("WattWise","WattWise"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("An energy-monitoring setup to measure or estimate consumption, compare operating conditions and visualise energy use over time.","Système de suivi énergétique pour mesurer ou estimer la consommation, comparer les conditions de fonctionnement et visualiser l’évolution de l’énergie consommée."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("Power","Puissance"),
+    t("Measurement","Mesure"),
+    t("Data analysis","Analyse de données")
+  ],
+  overview:[
+    t("I would like to build a small energy-monitoring setup to measure or estimate consumption and compare how it changes across operating conditions.","Je souhaite construire un petit système de suivi énergétique pour mesurer ou estimer la consommation et comparer plusieurs conditions de fonctionnement."),
+    t("Electrical energy is a direct link to my 3EA studies. I want to understand what the measurements actually mean and use them to explain where energy is being consumed.","L’énergie électrique est directement liée à mes études en 3EA. Je veux comprendre les mesures et les utiliser pour expliquer où l’énergie est consommée.")
+  ],
+  approach:[
+    t("Choose a safe low-voltage test load or a suitable certified meter with an accessible data interface.","Choisir une charge basse tension sûre ou un compteur certifié avec interface de données."),
+    t("Collect measurements over time and calculate energy use.","Collecter les mesures dans le temps et calculer l’énergie utilisée."),
+    t("Compare different operating conditions and plot the results.","Comparer les conditions de fonctionnement et tracer les résultats."),
+    t("Add a simple summary or alert if the data shows a meaningful change.","Ajouter un résumé ou une alerte si les données montrent une variation pertinente.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("Voltage and current measurement","Mesure de tension et courant"),
+    t("Power and energy calculations","Calcul de puissance et d’énergie"),
+    t("Microcontroller or energy meter interface","Microcontrôleur ou interface de compteur"),
+    t("Data logging","Enregistrement de données"),
+    t("Python / MATLAB","Python / MATLAB"),
+    t("Visualisation","Visualisation")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("The difference between power and energy, how measurement quality affects conclusions, and how to turn raw readings into useful comparisons.","Distinguer puissance et énergie, comprendre l’effet de la qualité des mesures et transformer les relevés en comparaisons utiles.")
+  ],
+  evidence:[],
+  note:t("For AC loads, active power and power factor matter; mains measurements must use properly rated, isolated equipment.","Les mesures secteur exigent un équipement correctement dimensionné et isolé.")
+},
+{
+  id:'linebot', state:'future', symbol:'⌖',
+  title:t("Line-Following Robot","Robot suiveur de ligne"),
+  status:t('Planned · not built yet','Envisagé · pas encore réalisé'),
+  summary:t("A small mobile robot that follows a track using infrared sensors, with a goal of improving speed and tracking through feedback control.","Petit robot mobile suivant une ligne à l’aide de capteurs infrarouges, avec pour objectif d’améliorer la vitesse et le suivi grâce à une commande en boucle fermée."),
+  nature:t('Personal idea to explore','Idée personnelle à explorer'),
+  tags:[
+    t("Embedded C","C embarqué"),
+    t("PWM","PWM"),
+    t("PID control","Commande PID")
+  ],
+  overview:[
+    t("I would like to build a two-wheel robot that follows a line using infrared sensors, then improve its tracking and speed with feedback control.","Je souhaite construire un robot à deux roues qui suit une ligne grâce à des capteurs infrarouges, puis améliorer sa vitesse et son suivi avec une commande en boucle fermée."),
+    t("It is a good way to see automatic control in action: the robot measures its position relative to the line, calculates an error and adjusts its motors continuously.","C’est une manière concrète d’observer l’automatique : le robot mesure sa position par rapport à la ligne, calcule une erreur et ajuste continuellement ses moteurs.")
+  ],
+  approach:[
+    t("Assemble a small two-wheel chassis and test the sensors and motors separately.","Assembler un petit châssis à deux roues et tester séparément capteurs et moteurs."),
+    t("Implement a basic line-following rule using the sensor readings.","Programmer une première logique de suivi de ligne."),
+    t("Tune the response on straight sections and curves, measuring laps and tracking errors.","Ajuster la réponse sur les lignes droites et les courbes, en mesurant les résultats."),
+    t("If the basic version is reliable, add speed feedback and try proportional or PID control.","Si la base est fiable, ajouter un retour de vitesse et essayer une commande proportionnelle ou PID.")
+  ],
+  implementation:[], contribution:[],
+  skills:[
+    t("Arduino or STM32","Arduino ou STM32"),
+    t("C/C++","C/C++"),
+    t("Infrared reflectance sensors","Capteurs infrarouges de réflexion"),
+    t("PWM and H-bridge driver","PWM et pont en H"),
+    t("Wheel encoders","Codeurs de roues"),
+    t("P / PID control","Commande P / PID")
+  ],
+  soft:[], testing:[],
+  learning:[
+    t("How sensor placement, motor response and controller tuning affect stability, and how to compare performance using repeatable tests.","Comprendre l’influence des capteurs, des moteurs et du réglage du contrôleur sur la stabilité, et comparer les performances avec des tests reproductibles.")
+  ],
+  evidence:[],
+  note:t("Start with a reliable basic robot before adding encoders or a more advanced controller.","Commencer par un robot fiable avant d’ajouter des codeurs ou une commande avancée.")
 }
 ].filter(p => !p.hidden);
+
+/* Photos d'illustration reprises de la première version (ce ne sont pas des photos
+   des projets). Dès qu'un cover.jpg est activé dans AVAILABLE_FILES, il les remplace. */
+const PHOTOS = {
+  "smart-home": {
+    "card": "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=85",
+    "sheet": "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=85"
+  },
+  "parking": {
+    "card": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85"
+  },
+  "access": {
+    "card": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+    "sheet": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+  },
+  "snake": {
+    "card": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85"
+  },
+  "student-net": {
+    "card": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+  },
+  "visionspin": {
+    "card": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+  },
+  "biogrip": {
+    "card": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85"
+  },
+  "orbitlisten": {
+    "card": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85"
+  },
+  "chargesense": {
+    "card": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85"
+  },
+  "pipeear": {
+    "card": "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1200&q=85"
+  },
+  "wattwise": {
+    "card": "https://images.unsplash.com/photo-1473341304170-971055b5b3e4?auto=format&fit=crop&w=900&q=80",
+    "sheet": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85",
+    "fallback": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+  },
+  "linebot": {
+    "card": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=85",
+    "sheet": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=85"
+  }
+};
 
 /* ---------- Interface ---------- */
 document.documentElement.classList.add('js');
@@ -2259,15 +2677,19 @@ const metaEn = metaDescription.content;
 const metaFr = 'Aymen El Mghaimimi — Élève ingénieur en électronique et génie électrique à Toulouse INP–ENSEEIHT, département 3EA. Parcours académique, projets et centres d’intérêt techniques.';
 
 const coverOf = p => { const f = `assets/projects/${p.id}/cover.jpg`; return AVAILABLE_FILES.has(f) ? f : null; };
-const badge = p => p.state === 'progress' ? 'status-progress' : 'status-completed';
+const badge = p => ({ progress:'status-progress', completed:'status-completed', future:'status-planned' })[p.state];
 
 function cardHTML(p){
-  const cover = coverOf(p);
+  const idea = p.state === 'future';
+  const cover = idea ? null : coverOf(p);
+  const stock = cover ? null : PHOTOS[p.id];
   const media = cover
     ? `<img src="${cover}" alt="${esc(tr(p.title))}" loading="lazy">`
+    : stock
+    ? `<img src="${esc(stock.card)}" data-fallback="${esc(stock.fallback || '')}" alt="${esc(L('Illustration, not a photo of the project','Image d’illustration, pas une photo du projet'))}" loading="lazy" onerror="photoFailed(this)">`
     : `<div class="media-placeholder"><span>${L('Project image to be added','Image du projet à ajouter')}</span></div>`;
-  return `<article class="card project-card" data-project="${p.id}" data-status="${p.state}">
-    <div class="project-visual">${media}<div class="visual-overlay"></div><span class="visual-symbol" aria-hidden="true">${p.symbol}</span></div>
+  return `<article class="card project-card${idea ? ' idea' : ''}" data-project="${p.id}" data-status="${p.state}">
+    <div class="project-visual">${media}<div class="visual-overlay"></div>${stock ? '<span class="visual-index">Illustration</span>' : ''}<span class="visual-symbol" aria-hidden="true">${p.symbol}</span></div>
     <div class="project-body">
       <span class="project-status ${badge(p)}">${tr(p.status)}</span>
       <h3>${tr(p.title)}</h3>
@@ -2275,7 +2697,7 @@ function cardHTML(p){
       <p class="project-nature">${tr(p.nature)}</p>
       <div class="card-tags">${p.tags.map(x => `<span>${tr(x)}</span>`).join('')}</div>
       <div class="project-actions">
-        <button type="button" class="explore-btn" data-open="${p.id}">${L('Explore project','Explorer le projet')} <span aria-hidden="true">↗</span></button>
+        <button type="button" class="explore-btn" data-open="${p.id}">${idea ? L('Explore idea','Explorer cette idée') : L('Explore project','Explorer le projet')} <span aria-hidden="true">↗</span></button>
         <div class="mini-icons">
           <button type="button" class="mini-icon" data-open="${p.id}" data-jump="skills" title="${L('Skills','Compétences')}" aria-label="${esc(L('Skills used in ','Compétences mobilisées : ') + tr(p.title))}">⌘</button>
           <button type="button" class="mini-icon" data-open="${p.id}" data-jump="approach" title="${L('Approach','Démarche')}" aria-label="${esc(L('Approach of ','Démarche : ') + tr(p.title))}">⚙</button>
@@ -2285,16 +2707,25 @@ function cardHTML(p){
   </article>`;
 }
 
+function photoFailed(img){
+  if (img.dataset.fallback){ img.src = img.dataset.fallback; img.dataset.fallback = ''; return; }
+  img.parentElement.querySelector('.visual-index')?.remove();
+  img.outerHTML = `<div class="media-placeholder"><span>${L('Image unavailable','Image indisponible')}</span></div>`;
+}
+
 function renderProjects(){
-  let count = 0;
-  ['progress','completed'].forEach(state => {
+  const count = { progress:0, completed:0, future:0 };
+  Object.keys(count).forEach(state => {
     const list = PROJECTS.filter(p => p.state === state && (filter === 'all' || filter === state));
     const group = document.querySelector(`[data-group="${state}"]`);
     group.hidden = !list.length;
     $(`grid-${state}`).innerHTML = list.map(cardHTML).join('');
-    count += list.length;
+    count[state] = list.length;
   });
-  $('projectCount').textContent = `${count} ${L('PROJECT','PROJET')}${count > 1 ? 'S' : ''}`;
+  const projects = count.progress + count.completed, ideas = count.future, parts = [];
+  if (projects) parts.push(`${projects} ${L('PROJECT','PROJET')}${projects > 1 ? 'S' : ''}`);
+  if (ideas) parts.push(`${ideas} ${L('IDEA','IDÉE')}${ideas > 1 ? 'S' : ''}`);
+  $('projectCount').textContent = parts.join(' · ');
 }
 
 /* ---------- Project sheet ---------- */
@@ -2321,33 +2752,42 @@ function fillDialog(id){
   const p = PROJECTS.find(x => x.id === id);
   if (!p) return;
   currentId = id;
-  const wip = p.state === 'progress';
+  const wip = p.state === 'progress', idea = p.state === 'future';
   $('dialogTitle').textContent = tr(p.title);
   $('dialogStatus').textContent = tr(p.status);
   $('dialogStatus').className = 'project-status ' + badge(p);
   $('dialogLead').textContent = tr(p.summary);
   $('dialogNature').textContent = tr(p.nature);
-  $('dialogNotice').hidden = !wip;
-  $('dialogNotice').textContent = wip ? L('This project is still in progress. The sheet describes its scope and approach; achieved results will be added once the work, tests and assessments are complete.','Ce projet est en cours. La fiche décrit son périmètre et sa démarche ; les résultats obtenus seront ajoutés une fois les travaux, les tests et les évaluations terminés.') : '';
+  $('dialogNotice').hidden = !wip && !idea;
+  $('dialogNotice').textContent = idea ? L('This is an idea I would like to explore. Nothing has been built yet.','Il s’agit d’une idée que je souhaite explorer. Rien n’a encore été réalisé.') : wip ? L('This project is still in progress. The sheet describes its scope and approach; achieved results will be added once the work, tests and assessments are complete.','Ce projet est en cours. La fiche décrit son périmètre et sa démarche ; les résultats obtenus seront ajoutés une fois les travaux, les tests et les évaluations terminés.') : '';
 
-  const cover = coverOf(p), img = $('dialogImage');
-  img.hidden = !cover; $('dialogPlaceholder').hidden = !!cover;
-  if (cover){ img.src = cover; img.alt = tr(p.title); } else { img.removeAttribute('src'); img.alt = ''; }
+  const cover = idea ? null : coverOf(p), img = $('dialogImage');
+  $('dialogPlaceholder').firstElementChild.textContent = idea ? L('Idea · not built yet','Idée · pas encore réalisée') : L('Project image to be added','Image du projet à ajouter');
+  $('dialogNote').textContent = p.note ? tr(p.note) : '';
+  const stock = cover ? null : PHOTOS[p.id], picture = cover || (stock && stock.sheet);
+  img.hidden = !picture; $('dialogPlaceholder').hidden = !!picture;
+  $('dialogCredit').hidden = !stock;
+  img.onerror = () => {
+    if (!img.getAttribute('src')) return;
+    img.hidden = true; $('dialogPlaceholder').hidden = false; $('dialogCredit').hidden = true;
+  };
+  if (picture){ img.src = picture; img.alt = cover ? tr(p.title) : L('Illustration, not a photo of the project','Image d’illustration, pas une photo du projet'); }
+  else { img.removeAttribute('src'); img.alt = ''; }
 
   const sections = [];
   const add = (key, title, html, half) => sections.push({ key, title, html, half });
-  add('overview', L('Project overview','Présentation du projet'), paragraphs(p.overview));
-  add('approach', L('Technical approach','Démarche technique'), (p.approachNote ? `<p>${tr(p.approachNote)}</p>` : '') + bullets(p.approach));
+  add('overview', idea ? L('The idea','L’idée') : L('Project overview','Présentation du projet'), paragraphs(p.overview));
+  add('approach', idea ? L('Possible approach','Démarche envisagée') : L('Technical approach','Démarche technique'), (p.approachNote ? `<p>${tr(p.approachNote)}</p>` : '') + bullets(p.approach));
   (p.extra || []).forEach(x => add(x.id, tr(x.title), x.html(L)));
   if (p.implementation.length) add('implementation', L('Implementation','Réalisation'), paragraphs(p.implementation));
   else if (wip) add('implementation', L('Implementation','Réalisation'), pending('Modules and parts actually built will be listed here after completion.','Les éléments effectivement réalisés seront détaillés ici à la fin du projet.'));
   if (p.contribution.length) add('contribution', L('My contribution','Ma contribution'), paragraphs(p.contribution));
   else if (wip) add('contribution', L('My contribution','Ma contribution'), pending('My personal share of design, programming, testing and integration will be specified after completion.','Ma part personnelle dans la conception, la programmation, les tests et l’intégration sera précisée à la fin du projet.'));
-  add('skills', L('Technical skills','Compétences techniques'), chips(p.skills), p.soft.length > 0);
+  add('skills', idea ? L('Skills to develop','Compétences à développer') : L('Technical skills','Compétences techniques'), chips(p.skills), p.soft.length > 0);
   if (p.soft.length) add('soft', L('Transferable skills','Compétences transversales'), chips(p.soft), true);
   if (p.testing.length) add('testing', L('Testing & results','Tests et résultats'), paragraphs(p.testing) + (wip ? pending('Results to be added once tests are complete.','Résultats à ajouter une fois les tests terminés.') : ''));
-  add('evidence', L('Evidence gallery','Galerie de preuves'), galleryHTML(p));
-  if (p.learning.length) add('learning', L('What I learned','Ce que j’ai appris'), paragraphs(p.learning));
+  if (p.evidence.length) add('evidence', L('Evidence gallery','Galerie de preuves'), galleryHTML(p));
+  if (p.learning.length) add('learning', idea ? L('What I want to learn','Ce que je veux apprendre') : L('What I learned','Ce que j’ai appris'), paragraphs(p.learning));
   else if (wip) add('learning', L('What I learned','Ce que j’ai appris'), pending('To be written at the end of the project.','À rédiger à la fin du projet.'));
 
   $('dialogGrid').innerHTML = sections.map(s => `<section class="detail-panel${s.half ? ' half' : ''}" id="sec-${s.key}" tabindex="-1"><h3>${s.title}</h3>${s.html}</section>`).join('');
